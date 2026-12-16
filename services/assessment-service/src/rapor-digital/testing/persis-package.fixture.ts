@@ -67,7 +67,7 @@ async function subjectWorkbook(
   description.getCell('A10').value = 'Nama Guru'
   description.getCell('B10').fill = YELLOW
   description.getCell('B10').protection = { locked: false }
-  await description.protect('fixture', {})
+  await description.protect('', {})
 
   const bands = workbook.addWorksheet('Acuan Nilai')
   bands.getCell('A5').value = 'Nilai Minimum'
@@ -80,7 +80,7 @@ async function subjectWorkbook(
     bands.getCell(`D${row}`).fill = YELLOW
     bands.getCell(`D${row}`).protection = { locked: false }
   })
-  await bands.protect('fixture', {})
+  await bands.protect('', {})
 
   const scores = workbook.addWorksheet('Nilai Mapel')
   scores.getRow(1).values = [
@@ -100,7 +100,7 @@ async function subjectWorkbook(
     scores.getCell(`E${row}`).protection = { locked: false }
     scores.getCell(`F${row}`).value = { formula: `IF(E${row}="","",E${row})` }
   })
-  await scores.protect('fixture', {})
+  await scores.protect('', {})
   return toBuffer(workbook)
 }
 
@@ -133,7 +133,7 @@ async function programWorkbook(options: PersisFixtureOptions): Promise<Buffer> {
       sheet.getCell(`G${row}`).fill = YELLOW
       sheet.getCell(`G${row}`).protection = { locked: false }
     })
-    await sheet.protect('fixture', {})
+    await sheet.protect('', {})
   }
   return toBuffer(workbook)
 }

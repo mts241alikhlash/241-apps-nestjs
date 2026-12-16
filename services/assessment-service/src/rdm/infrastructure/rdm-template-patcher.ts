@@ -136,14 +136,21 @@ function buildRowTargets(patch: RdmSheetPatch): Map<number, CellWriteTarget[]> {
 }
 
 function patchSheetXml(sheetXml: string, patch: RdmSheetPatch): string {
-  const rowTargets = buildRowTargets(patch)
+  return applyRowTargets(sheetXml, buildRowTargets(patch), patch.sheetName)
+}
+
+export function applyRowTargets(
+  sheetXml: string,
+  rowTargets: ReadonlyMap<number, CellWriteTarget[]>,
+  sheetName: string,
+): string {
   const parsedRows = findRows(sheetXml)
   const existingRowNumbers = new Set(parsedRows.map((row) => row.rowNumber))
 
   for (const rowNumber of rowTargets.keys()) {
     if (!existingRowNumbers.has(rowNumber)) {
       throw new BadRequestException(
-        `Baris ${rowNumber} tidak ditemukan pada sheet "${patch.sheetName}"`,
+        `Baris ${rowNumber} tidak ditemukan pada sheet "${sheetName}"`,
       )
     }
   }
