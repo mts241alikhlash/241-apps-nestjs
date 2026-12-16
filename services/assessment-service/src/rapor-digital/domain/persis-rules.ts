@@ -1,0 +1,50 @@
+export const PERSIS_BAND_COUNT = 5
+
+export const TAHFIZ_SUBJECT_NAME = 'Tahsin dan Tahfiz'
+
+export const DAURAH_PROGRAM_NAME = 'Daurah Santri'
+
+export type DaurahCategory = 'MT' | 'ST' | 'BS'
+
+export interface DaurahThresholds {
+  mt: number
+  st: number
+}
+
+export const DEFAULT_SUBJECT_MAPPING: Readonly<Record<string, string>> =
+  Object.freeze({
+    [TAHFIZ_SUBJECT_NAME]: 'Tahfidz',
+    Tafsir: "Tafsir Al-Qur'an",
+    'Matan Hadis/Pilihan': 'Hadits',
+    'Musthalah Hadis': 'Mustholah Hadits',
+    Tauhid: 'Tauhid',
+    'Ushul Fikih': 'Ushul Fiqih',
+    'Ilmu Faraid': 'Syariah / Faroidh',
+    'Ilmu Nahwu': 'Nahwu',
+    'Ilmu Sharaf': 'Shorof',
+    'Ilmu Balaghah': 'Balaghoh',
+    Kepersisan: "Kejam'iyyahan",
+  })
+
+export function defaultBandDescriptions(subjectName: string): string[] {
+  return [
+    `Belum memahami materi ${subjectName}, perlu bimbingan lebih lanjut.`,
+    `Kurang memahami materi ${subjectName}.`,
+    `Cukup memahami materi ${subjectName}.`,
+    `Memahami materi ${subjectName} dengan baik.`,
+    `Sangat memahami materi ${subjectName}.`,
+  ]
+}
+
+export function daurahCategory(
+  score: number,
+  thresholds: DaurahThresholds,
+): DaurahCategory {
+  if (score >= thresholds.mt) return 'MT'
+  if (score >= thresholds.st) return 'ST'
+  return 'BS'
+}
+
+export function sameName(a: string, b: string): boolean {
+  return a.trim().toLowerCase() === b.trim().toLowerCase()
+}
