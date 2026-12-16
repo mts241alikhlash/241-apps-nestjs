@@ -26,6 +26,25 @@ export const DEFAULT_SUBJECT_MAPPING: Readonly<Record<string, string>> =
     Kepersisan: "Kejam'iyyahan",
   })
 
+export const PERSIS_MTS_SUBJECT_NAMES: readonly string[] = [
+  TAHFIZ_SUBJECT_NAME,
+  'Tafsir',
+  'Musthalah Hadis',
+  'Hadis Adab',
+  'Matan Hadis/Pilihan',
+  'Tauhid',
+  'Akhlak',
+  'Fikih',
+  'Ushul Fikih',
+  'Ilmu Faraid',
+  'Sejarah Peradaban Islam',
+  'Lughah Arabiyah',
+  'Ilmu Nahwu',
+  'Ilmu Sharaf',
+  'Ilmu Balaghah',
+  'Kepersisan',
+]
+
 export function defaultBandDescriptions(subjectName: string): string[] {
   return [
     `Belum memahami materi ${subjectName}, perlu bimbingan lebih lanjut.`,

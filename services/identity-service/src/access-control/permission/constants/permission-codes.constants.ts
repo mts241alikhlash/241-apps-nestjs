@@ -456,6 +456,13 @@ export const SYSTEM_PERMISSIONS: SystemPermission[] = [
     description: "Push every class-subject's submitted scores to RDM",
   },
   {
+    module: 'rapor-digital',
+    action: 'manage',
+    code: 'rapor-digital.manage',
+    description:
+      'Prepare Rapor Digital PERSIS packages filled from report-card scores',
+  },
+  {
     module: 'assessment-items',
     action: 'read',
     code: 'assessment-items.read',

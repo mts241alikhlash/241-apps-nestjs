@@ -35,6 +35,7 @@ import { RaporFormatController } from './presentation/http/rapor-format.controll
   ],
   exports: [
     IRaporFormatRepository,
+    BuildRaporDataUseCase,
     GetRaporFormatSettingsUseCase,
     FreezeRaporSnapshotsUseCase,
   ],

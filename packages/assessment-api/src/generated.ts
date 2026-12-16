@@ -878,6 +878,92 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/rapor-digital/classes/{classroomId}/filled": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download the class package filled from the app */
+        get: operations["RaporDigitalController_downloadFilled"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rapor-digital/classes/{classroomId}/package": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload the PERSIS package ZIP for a class */
+        post: operations["RaporDigitalController_uploadPackage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rapor-digital/classes/{classroomId}/roster": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download the class roster in the PERSIS format */
+        get: operations["RaporDigitalController_downloadRoster"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rapor-digital/classes/{classroomId}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Where each PERSIS subject of a class gets its scores */
+        get: operations["RaporDigitalController_classStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rapor-digital/setting": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the Rapor Digital PERSIS mapping and rules */
+        get: operations["RaporDigitalController_getSetting"];
+        /** Replace the Rapor Digital PERSIS mapping and rules */
+        put: operations["RaporDigitalController_replaceSetting"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/report-card-formats/classrooms/{classroomId}/data": {
         parameters: {
             query?: never;
@@ -1450,6 +1536,12 @@ export interface components {
             SICK: number;
             total: number;
             year: number;
+        };
+        BandDescriptionsEntryDto: {
+            /** @description One sentence per score band, lowest band first */
+            descriptions: string[];
+            /** @description Subject name in the PERSIS curriculum */
+            persisName: string;
         };
         BulkAttendanceRecordDto: {
             /** Format: uuid */
@@ -2126,6 +2218,32 @@ export interface components {
             latestScores: components["schemas"]["DashboardScoreResponseDto"][];
             todayLessons: components["schemas"]["DashboardLessonResponseDto"][];
         };
+        PersisClassStatusResponseDto: {
+            package: components["schemas"]["PersisPackageInfoDto"] | null;
+            programs: components["schemas"]["PersisProgramStatusDto"][];
+            subjects: components["schemas"]["PersisSubjectStatusDto"][];
+        };
+        PersisPackageInfoDto: {
+            packageCode: string;
+            /** Format: date-time */
+            uploadedAt: string;
+        };
+        PersisProgramStatusDto: {
+            /** @description Students per category (BS, ST, MT, BD, TB) */
+            counts: {
+                [key: string]: number;
+            };
+            name: string;
+        };
+        PersisSubjectStatusDto: {
+            persisName: string;
+            scored: number;
+            sourceSubject: string | null;
+            /** @enum {string} */
+            state: "ready" | "incomplete" | "unmapped";
+            teacher: string | null;
+            total: number;
+        };
         PublishClassReportCardResponseDto: {
             alreadyPublished: number;
             published: number;
@@ -2141,6 +2259,12 @@ export interface components {
         PushRdmDto: {
             /** @description Cancel the scores already sent in RDM and send again; resets capaian edited in RDM */
             confirmResend?: boolean;
+        };
+        RaporDigitalSettingResponseDto: {
+            bandDescriptions: components["schemas"]["BandDescriptionsEntryDto"][];
+            daurahMt: number;
+            daurahSt: number;
+            subjectMapping: components["schemas"]["SubjectMappingEntryDto"][];
         };
         RaporFormatDataResponseDto: {
             /** Format: uuid */
@@ -2313,6 +2437,14 @@ export interface components {
             teachingAssignmentId: string;
             /** @description The complete set, totalling 100; a type weighted 0 is kept. With only DAILY and FINAL, Sumatif averages every item equally. Listing ASSIGNMENT, PRACTICAL or MIDTERM weighs each Sumatif type by its share instead. */
             weights: components["schemas"]["AssessmentWeightRecordDto"][];
+        };
+        ReplaceRaporDigitalSettingDto: {
+            bandDescriptions: components["schemas"]["BandDescriptionsEntryDto"][];
+            /** @description Lowest tahfiz score for MT in Daurah Santri */
+            daurahMt: number;
+            /** @description Lowest tahfiz score for ST in Daurah Santri */
+            daurahSt: number;
+            subjectMapping: components["schemas"]["SubjectMappingEntryDto"][];
         };
         ReplaceRdmSettingDto: {
             /**
@@ -2677,6 +2809,12 @@ export interface components {
             score: number | null;
             scoreId: string | null;
             studentName: string;
+        };
+        SubjectMappingEntryDto: {
+            /** @description App subject name the score comes from, or null when unused */
+            appSubject: string | null;
+            /** @description Subject name in the PERSIS curriculum */
+            persisName: string;
         };
         UnpublishClassReportCardResponseDto: {
             total: number;
@@ -4772,6 +4910,163 @@ export interface operations {
                 content: {
                     "application/json": {
                         data?: components["schemas"]["HomeroomUnlockResponseDto"];
+                        /** @example Success */
+                        message?: string;
+                        /** @example 200 */
+                        statusCode?: number;
+                    };
+                };
+            };
+        };
+    };
+    RaporDigitalController_downloadFilled: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                classroomId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": Blob;
+                };
+            };
+        };
+    };
+    RaporDigitalController_uploadPackage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                classroomId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: Blob;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["PersisClassStatusResponseDto"];
+                        /** @example Success */
+                        message?: string;
+                        /** @example 200 */
+                        statusCode?: number;
+                    };
+                };
+            };
+        };
+    };
+    RaporDigitalController_downloadRoster: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                classroomId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": Blob;
+                };
+            };
+        };
+    };
+    RaporDigitalController_classStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                classroomId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["PersisClassStatusResponseDto"];
+                        /** @example Success */
+                        message?: string;
+                        /** @example 200 */
+                        statusCode?: number;
+                    };
+                };
+            };
+        };
+    };
+    RaporDigitalController_getSetting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["RaporDigitalSettingResponseDto"];
+                        /** @example Success */
+                        message?: string;
+                        /** @example 200 */
+                        statusCode?: number;
+                    };
+                };
+            };
+        };
+    };
+    RaporDigitalController_replaceSetting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplaceRaporDigitalSettingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["RaporDigitalSettingResponseDto"];
                         /** @example Success */
                         message?: string;
                         /** @example 200 */

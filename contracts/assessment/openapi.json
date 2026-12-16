@@ -5816,6 +5816,285 @@
           "Final Scores"
         ]
       }
+    },
+    "/rapor-digital/setting": {
+      "get": {
+        "operationId": "RaporDigitalController_getSetting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Success"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RaporDigitalSettingResponseDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the Rapor Digital PERSIS mapping and rules",
+        "tags": [
+          "Rapor Digital PERSIS"
+        ]
+      },
+      "put": {
+        "operationId": "RaporDigitalController_replaceSetting",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplaceRaporDigitalSettingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Success"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RaporDigitalSettingResponseDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Replace the Rapor Digital PERSIS mapping and rules",
+        "tags": [
+          "Rapor Digital PERSIS"
+        ]
+      }
+    },
+    "/rapor-digital/classes/{classroomId}/roster": {
+      "get": {
+        "operationId": "RaporDigitalController_downloadRoster",
+        "parameters": [
+          {
+            "name": "classroomId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Download the class roster in the PERSIS format",
+        "tags": [
+          "Rapor Digital PERSIS"
+        ]
+      }
+    },
+    "/rapor-digital/classes/{classroomId}/package": {
+      "post": {
+        "operationId": "RaporDigitalController_uploadPackage",
+        "parameters": [
+          {
+            "name": "classroomId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Success"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PersisClassStatusResponseDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Upload the PERSIS package ZIP for a class",
+        "tags": [
+          "Rapor Digital PERSIS"
+        ]
+      }
+    },
+    "/rapor-digital/classes/{classroomId}/status": {
+      "get": {
+        "operationId": "RaporDigitalController_classStatus",
+        "parameters": [
+          {
+            "name": "classroomId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Success"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PersisClassStatusResponseDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Where each PERSIS subject of a class gets its scores",
+        "tags": [
+          "Rapor Digital PERSIS"
+        ]
+      }
+    },
+    "/rapor-digital/classes/{classroomId}/filled": {
+      "get": {
+        "operationId": "RaporDigitalController_downloadFilled",
+        "parameters": [
+          {
+            "name": "classroomId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Download the class package filled from the app",
+        "tags": [
+          "Rapor Digital PERSIS"
+        ]
+      }
     }
   },
   "info": {
@@ -11234,6 +11513,218 @@
         },
         "required": [
           "scores"
+        ]
+      },
+      "SubjectMappingEntryDto": {
+        "type": "object",
+        "properties": {
+          "persisName": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Subject name in the PERSIS curriculum"
+          },
+          "appSubject": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 120,
+            "description": "App subject name the score comes from, or null when unused"
+          }
+        },
+        "required": [
+          "persisName",
+          "appSubject"
+        ]
+      },
+      "BandDescriptionsEntryDto": {
+        "type": "object",
+        "properties": {
+          "persisName": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Subject name in the PERSIS curriculum"
+          },
+          "descriptions": {
+            "minItems": 5,
+            "maxItems": 5,
+            "description": "One sentence per score band, lowest band first",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        },
+        "required": [
+          "persisName",
+          "descriptions"
+        ]
+      },
+      "RaporDigitalSettingResponseDto": {
+        "type": "object",
+        "properties": {
+          "subjectMapping": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectMappingEntryDto"
+            }
+          },
+          "bandDescriptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BandDescriptionsEntryDto"
+            }
+          },
+          "daurahMt": {
+            "type": "number"
+          },
+          "daurahSt": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "subjectMapping",
+          "bandDescriptions",
+          "daurahMt",
+          "daurahSt"
+        ]
+      },
+      "ReplaceRaporDigitalSettingDto": {
+        "type": "object",
+        "properties": {
+          "subjectMapping": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectMappingEntryDto"
+            }
+          },
+          "bandDescriptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BandDescriptionsEntryDto"
+            }
+          },
+          "daurahMt": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Lowest tahfiz score for MT in Daurah Santri"
+          },
+          "daurahSt": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Lowest tahfiz score for ST in Daurah Santri"
+          }
+        },
+        "required": [
+          "subjectMapping",
+          "bandDescriptions",
+          "daurahMt",
+          "daurahSt"
+        ]
+      },
+      "PersisPackageInfoDto": {
+        "type": "object",
+        "properties": {
+          "packageCode": {
+            "type": "string"
+          },
+          "uploadedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "packageCode",
+          "uploadedAt"
+        ]
+      },
+      "PersisSubjectStatusDto": {
+        "type": "object",
+        "properties": {
+          "persisName": {
+            "type": "string"
+          },
+          "sourceSubject": {
+            "type": "string",
+            "nullable": true
+          },
+          "teacher": {
+            "type": "string",
+            "nullable": true
+          },
+          "scored": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "state": {
+            "enum": [
+              "ready",
+              "incomplete",
+              "unmapped"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "persisName",
+          "sourceSubject",
+          "teacher",
+          "scored",
+          "total",
+          "state"
+        ]
+      },
+      "PersisProgramStatusDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Students per category (BS, ST, MT, BD, TB)"
+          }
+        },
+        "required": [
+          "name",
+          "counts"
+        ]
+      },
+      "PersisClassStatusResponseDto": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PersisPackageInfoDto"
+              }
+            ]
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersisSubjectStatusDto"
+            }
+          },
+          "programs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersisProgramStatusDto"
+            }
+          }
+        },
+        "required": [
+          "package",
+          "subjects",
+          "programs"
         ]
       }
     }
