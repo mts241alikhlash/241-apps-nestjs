@@ -15,10 +15,17 @@ export function createDecompressionBudget(
   return { remaining: maxBytes }
 }
 
-export function readEntryText(
+export async function readEntryText(
   entry: JSZip.JSZipObject,
   budget: DecompressionBudget,
 ): Promise<string> {
+  return (await readEntryBuffer(entry, budget)).toString('utf8')
+}
+
+export function readEntryBuffer(
+  entry: JSZip.JSZipObject,
+  budget: DecompressionBudget,
+): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = []
     const stream = entry.nodeStream('nodebuffer')
@@ -42,7 +49,7 @@ export function readEntryText(
     stream.on('end', () => {
       if (settled) return
       settled = true
-      resolve(Buffer.concat(chunks).toString('utf8'))
+      resolve(Buffer.concat(chunks))
     })
   })
 }

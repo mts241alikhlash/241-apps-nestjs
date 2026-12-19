@@ -195,6 +195,30 @@ model RdmSetting {
   @@map("rdm_settings")
 }
 
+model RaporDigitalSetting {
+  id               Int      @id @default(1)
+  subjectMapping   Json     @map("subject_mapping")
+  bandDescriptions Json     @map("band_descriptions")
+  daurahMt         Int      @default(85) @map("daurah_mt")
+  daurahSt         Int      @default(70) @map("daurah_st")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@map("rapor_digital_settings")
+}
+
+model RaporDigitalPackage {
+  id               String   @id @default(uuid()) @db.Uuid
+  classroomId      String   @map("classroom_id") @db.Uuid
+  semesterId       String   @map("semester_id") @db.Uuid
+  packageCode      String   @map("package_code") @db.VarChar(32)
+  archive          Bytes
+  uploadedByUserId String   @map("uploaded_by_user_id") @db.Uuid
+  uploadedAt       DateTime @default(now()) @map("uploaded_at")
+
+  @@unique([classroomId, semesterId])
+  @@map("rapor_digital_packages")
+}
+
 /// The homeroom teacher's part of one student's rapor for one semester. An
 /// enrollment already fixes the student, the class and the semester, so the
 /// record is keyed by enrollment. Kept apart from ReportCard so a published

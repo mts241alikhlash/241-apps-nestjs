@@ -372,6 +372,15 @@ describe('default roles', () => {
     expect(codesOf('PRINCIPAL')).not.toContain('assessment-items.rdm-push-all')
   })
 
+  it('lets only operators and academic admins prepare Rapor Digital PERSIS files', () => {
+    for (const role of ['OPERATOR', 'ACADEMIC_ADMIN']) {
+      expect(codesOf(role)).toContain('rapor-digital.manage')
+    }
+    for (const role of ['TEACHER', 'HOMEROOM_TEACHER', 'PRINCIPAL']) {
+      expect(codesOf(role)).not.toContain('rapor-digital.manage')
+    }
+  })
+
   describe('exam questions', () => {
     const teacherCodes = ['read', 'create', 'update', 'delete'].map(
       (action) => `exam-questions.${action}`,

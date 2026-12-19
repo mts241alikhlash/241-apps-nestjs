@@ -36,6 +36,7 @@ import { RdmModule } from './rdm/rdm.module.js'
 import { HomeroomModule } from './homeroom/homeroom.module.js'
 import { StudentBiodataModule } from './platform/student-biodata/student-biodata.module.js'
 import { RaporFormatModule } from './rapor-format/rapor-format.module.js'
+import { RaporDigitalModule } from './rapor-digital/rapor-digital.module.js'
 import { ClassroomLockModule } from './shared/classroom-lock/classroom-lock.module.js'
 
 @Module({
@@ -78,6 +79,7 @@ import { ClassroomLockModule } from './shared/classroom-lock/classroom-lock.modu
     RdmModule,
     HomeroomModule,
     RaporFormatModule,
+    RaporDigitalModule,
   ],
   controllers: [],
   providers: [

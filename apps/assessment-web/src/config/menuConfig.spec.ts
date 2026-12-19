@@ -27,7 +27,14 @@ describe('menuConfig', () => {
     expect(rapor?.items?.map((entry) => entry.url)).toEqual([
       '/report-card',
       '/report-card/print',
+      '/assessment/rapor-digital',
     ])
+    expect(rapor?.items?.at(-1)).toEqual(
+      expect.objectContaining({
+        title: 'menu.raporDigital',
+        requiredPermission: 'rapor-digital.manage',
+      }),
+    )
     const settings = menuSections
       .flatMap((section) => section.items)
       .find((entry) => entry.key === 'settings')
@@ -36,6 +43,13 @@ describe('menuConfig', () => {
         title: 'menu.raporFormatSettings',
         url: '/settings/report-card',
         requiredPermission: 'report-cards.update',
+      }),
+    )
+    expect(settings?.items).toContainEqual(
+      expect.objectContaining({
+        title: 'menu.raporDigitalSetting',
+        url: '/settings/rapor-digital',
+        requiredPermission: 'rapor-digital.manage',
       }),
     )
   })

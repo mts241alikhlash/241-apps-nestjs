@@ -12,6 +12,7 @@ import { homeroomRoutes } from '@/features/assessment/homeroom/routes'
 import { raporFormatRoutes } from '@/features/assessment/rapor-format/routes'
 import { raporRoutes } from '@/features/assessment/rapor/routes'
 import { rdmRoutes } from '@/features/assessment/rdm'
+import { raporDigitalRoutes } from '@/features/assessment/rapor-digital'
 import { studentScoreRoutes } from '@/features/assessment/student-score'
 import { teachingRoutes } from '@/features/assessment/teaching'
 import { profileRoutes } from '@mts241alikhlash/platform/profile'
@@ -39,6 +40,7 @@ export const routes: RouteRecordRaw[] = [
       ...homeroomRoutes,
       ...raporFormatRoutes,
       ...rdmRoutes,
+      ...raporDigitalRoutes,
       ...attendanceRoutes,
       ...profileRoutes,
     ],
