@@ -77,9 +77,17 @@ describe('RaporDigitalController', () => {
       persisName: 'Hadis Adab',
       appSubject: null,
     })
-    expect(dto.bandDescriptions).toEqual([
-      { persisName: 'Tafsir', descriptions: ['a', 'b', 'c', 'd', 'e'] },
-    ])
+    expect(dto.bandDescriptions).toHaveLength(dto.subjectMapping.length)
+    expect(dto.bandDescriptions).toContainEqual({
+      persisName: 'Tafsir',
+      descriptions: ['a', 'b', 'c', 'd', 'e'],
+    })
+    expect(dto.bandDescriptions).toContainEqual({
+      persisName: 'Fikih',
+      descriptions: expect.arrayContaining([
+        'Memahami materi Fikih dengan baik.',
+      ]),
+    })
     expect(dto.daurahMt).toBe(85)
   })
 

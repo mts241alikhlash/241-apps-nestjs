@@ -1,5 +1,11 @@
-import { describe, expect, it } from 'vitest'
-import { toPersisClassData } from './persis-class-source.js'
+import { describe, expect, it, vi } from 'vitest'
+import type { IAcademicLookupPort } from '../../platform/academic-lookup/academic-lookup.port.js'
+import type { IProfileLookupPort } from '../../platform/profile-lookup/profile-lookup.port.js'
+import type { BuildRaporDataUseCase } from '../../rapor-format/application/use-cases/build-rapor-data.use-case.js'
+import {
+  RaporPersisClassSource,
+  toPersisClassData,
+} from './persis-class-source.js'
 
 describe('toPersisClassData', () => {
   it('keeps report order, rounds scores half up and keys subjects by lower-case name', () => {
@@ -25,6 +31,7 @@ describe('toPersisClassData', () => {
           subjectName: "Tafsir Al-Qur'an",
           teacherName: 'Asep Hidayat, S.Pd.I',
         },
+        { subjectName: 'Fikih', teacherName: null },
       ],
     })
 
@@ -41,6 +48,12 @@ describe('toPersisClassData', () => {
     expect(data.teacherBySubject.get("tafsir al-qur'an")).toBe(
       'Asep Hidayat, S.Pd.I',
     )
+    expect(data.teacherBySubject.has('fikih')).toBe(false)
+    expect([...data.subjectNames].sort()).toEqual([
+      'fikih',
+      "tafsir al-qur'an",
+      'tahfidz',
+    ])
   })
 
   it('reads an even semester as Genap', () => {
@@ -54,5 +67,47 @@ describe('toPersisClassData', () => {
     })
 
     expect(data.semesterName).toBe('Genap')
+  })
+
+  it('reads the scores sent to the homeroom teacher, not the published snapshot', async () => {
+    const live = {
+      semesterId: 'sem-1',
+      students: [
+        {
+          studentNis: '0012',
+          studentName: 'Santri Satu',
+          subjects: [{ subject: { name: 'Informatika', score: 90 } }],
+          cocurriculars: [],
+        },
+      ],
+    }
+    const rapor = {
+      buildLive: vi.fn().mockResolvedValue(live),
+      execute: vi.fn().mockRejectedValue(new Error('snapshot used')),
+    }
+    const academic = {
+      listClassrooms: vi.fn().mockResolvedValue([{ code: 'VII-A' }]),
+      findSemester: vi.fn().mockResolvedValue({
+        academicYearName: '2026/2027',
+        typeName: 'Ganjil',
+      }),
+      listTeachingAssignmentsByClassroom: vi.fn().mockResolvedValue([]),
+    }
+    const profiles = { findByUserIds: vi.fn().mockResolvedValue([]) }
+    const source = new RaporPersisClassSource(
+      rapor as unknown as BuildRaporDataUseCase,
+      academic as unknown as IAcademicLookupPort,
+      profiles as unknown as IProfileLookupPort,
+    )
+
+    const data = await source.load('class-1')
+
+    expect(rapor.buildLive).toHaveBeenCalledWith(
+      'class-1',
+      undefined,
+      undefined,
+      'rapor',
+    )
+    expect(data.students[0]?.scores.get('informatika')).toBe(90)
   })
 })

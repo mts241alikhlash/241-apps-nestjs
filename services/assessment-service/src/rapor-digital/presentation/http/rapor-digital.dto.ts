@@ -21,6 +21,7 @@ import type {
 import {
   PERSIS_BAND_COUNT,
   PERSIS_MTS_SUBJECT_NAMES,
+  defaultBandDescriptions,
 } from '../../domain/persis-rules.js'
 import type { RaporDigitalSettingEntity } from '../../domain/rapor-digital.repository.js'
 
@@ -112,9 +113,12 @@ export class RaporDigitalSettingResponseDto {
       persisName,
       appSubject: setting.subjectMapping[persisName] ?? null,
     }))
-    dto.bandDescriptions = Object.entries(setting.bandDescriptions).map(
-      ([persisName, descriptions]) => ({ persisName, descriptions }),
-    )
+    dto.bandDescriptions = names.map((persisName) => ({
+      persisName,
+      descriptions:
+        setting.bandDescriptions[persisName] ??
+        defaultBandDescriptions(persisName),
+    }))
     dto.daurahMt = setting.daurahMt
     dto.daurahSt = setting.daurahSt
     return dto

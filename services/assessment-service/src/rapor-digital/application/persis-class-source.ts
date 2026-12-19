@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common'
-import { HOMEROOM_READ_ALL_PERMISSION } from '../../homeroom/constants/homeroom.constants.js'
 import { IAcademicLookupPort } from '../../platform/academic-lookup/academic-lookup.port.js'
 import { IProfileLookupPort } from '../../platform/profile-lookup/profile-lookup.port.js'
 import {
@@ -23,6 +22,7 @@ export interface PersisClassData {
   semesterName: 'Ganjil' | 'Genap'
   students: PersisClassStudent[]
   teacherBySubject: Map<string, string>
+  subjectNames: Set<string>
 }
 
 export abstract class IPersisClassSource {
@@ -42,7 +42,7 @@ export interface PersisClassInput {
     subjects: { subject: { name: string; score: number } }[]
     cocurriculars?: { level: string }[]
   }[]
-  assignments: { subjectName: string; teacherName: string }[]
+  assignments: { subjectName: string; teacherName: string | null }[]
 }
 
 function levelOf(value: string | undefined): CocurricularLevel | null {
@@ -67,11 +67,20 @@ export function toPersisClassData(input: PersisClassInput): PersisClassData {
       ),
     })),
     teacherBySubject: new Map(
-      input.assignments.map((assignment) => [
-        subjectKey(assignment.subjectName),
-        assignment.teacherName,
-      ]),
+      input.assignments.flatMap((assignment) =>
+        assignment.teacherName
+          ? [[subjectKey(assignment.subjectName), assignment.teacherName]]
+          : [],
+      ),
     ),
+    subjectNames: new Set([
+      ...input.assignments.map((assignment) =>
+        subjectKey(assignment.subjectName),
+      ),
+      ...input.students.flatMap((student) =>
+        student.subjects.map(({ subject }) => subjectKey(subject.name)),
+      ),
+    ]),
   }
 }
 
@@ -85,9 +94,8 @@ export class RaporPersisClassSource extends IPersisClassSource {
     super()
   }
 
-  async load(classroomId: string, userId: string): Promise<PersisClassData> {
-    const data = await this.rapor.execute(
-      { id: userId, permissions: [HOMEROOM_READ_ALL_PERMISSION] },
+  async load(classroomId: string): Promise<PersisClassData> {
+    const data = await this.rapor.buildLive(
       classroomId,
       undefined,
       undefined,
@@ -118,14 +126,12 @@ export class RaporPersisClassSource extends IPersisClassSource {
       academicYear: semester?.academicYearName ?? '',
       semesterTypeName: semester?.typeName ?? '',
       students: data.students,
-      assignments: assignments.flatMap((assignment) => {
-        const teacherName = assignment.employeeUserId
-          ? nameByUser.get(assignment.employeeUserId)
-          : undefined
-        return teacherName
-          ? [{ subjectName: assignment.subjectName, teacherName }]
-          : []
-      }),
+      assignments: assignments.map((assignment) => ({
+        subjectName: assignment.subjectName,
+        teacherName: assignment.employeeUserId
+          ? (nameByUser.get(assignment.employeeUserId) ?? null)
+          : null,
+      })),
     })
   }
 }

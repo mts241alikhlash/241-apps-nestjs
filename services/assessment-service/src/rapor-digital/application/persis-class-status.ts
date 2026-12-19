@@ -81,10 +81,10 @@ export function subjectStatuses(
   const total = data.students.length
   return pkg.subjects.map((subject) => {
     const source = sourceSubjectOf(setting, subject.name)
-    if (!source) {
+    if (!source || !data.subjectNames.has(subjectKey(source))) {
       return {
         persisName: subject.name,
-        sourceSubject: null,
+        sourceSubject: source,
         teacher: null,
         scored: 0,
         total,

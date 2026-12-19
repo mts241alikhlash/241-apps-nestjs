@@ -119,6 +119,27 @@ describe('UploadPersisPackageUseCase', () => {
     ])
   })
 
+  it('shows a mapped subject the class does not have as not mapped', async () => {
+    const { upload, repository } = setup()
+    repository.setting = {
+      subjectMapping: { Tafsir: 'Tafsir Al-Quran Salah Ketik' },
+      bandDescriptions: {},
+      daurahMt: 85,
+      daurahSt: 70,
+    }
+
+    const status = await upload.execute('class-1', 'user-1', await packageFor())
+
+    expect(status.subjects[0]).toEqual({
+      persisName: 'Tafsir',
+      sourceSubject: 'Tafsir Al-Quran Salah Ketik',
+      teacher: null,
+      scored: 0,
+      total: 3,
+      state: 'unmapped',
+    })
+  })
+
   it('rejects a package made for another class', async () => {
     const { upload, repository } = setup()
 

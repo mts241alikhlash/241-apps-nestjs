@@ -24,6 +24,13 @@ export function persisClassData(
       ["tafsir al-qur'an", 'Asep Hidayat, S.Pd.I'],
       ['tahfidz', 'Lulu Hayatul Insani'],
     ]),
+    subjectNames: new Set([
+      "tafsir al-qur'an",
+      'tahfidz',
+      ...students.flatMap((student) =>
+        Object.keys(student.scores).map((name) => name.toLowerCase()),
+      ),
+    ]),
     ...overrides,
     students: students.map((student) => ({
       nis: student.nis,
