@@ -42,9 +42,10 @@ describe('readPersisPackage', () => {
     expect(pkg.programs.map((program) => program.code)).toEqual([
       'PU01',
       'PU02',
+      'PU03',
       'PU06',
     ])
-    expect(pkg.programs[2]?.applicable).toBe(false)
+    expect(pkg.programs[3]?.applicable).toBe(false)
     expect(pkg.programFile.path).toMatch(/^Program Unggulan\//)
     expect(pkg.students).toEqual(students)
   })

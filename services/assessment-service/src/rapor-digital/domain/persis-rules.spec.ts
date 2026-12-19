@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
+  CLEANLINESS_PROGRAM_NAME,
   DAURAH_PROGRAM_NAME,
   DEFAULT_SUBJECT_MAPPING,
   PERSIS_BAND_COUNT,
   TAHFIZ_SUBJECT_NAME,
+  cocurricularCategory,
   daurahCategory,
   defaultBandDescriptions,
   sameName,
@@ -40,14 +42,34 @@ describe('daurahCategory', () => {
 })
 
 describe('DEFAULT_SUBJECT_MAPPING', () => {
-  it('maps the eleven pesantren subjects the school teaches', () => {
-    expect(Object.keys(DEFAULT_SUBJECT_MAPPING)).toHaveLength(11)
+  it('maps the fifteen subjects the school teaches and leaves Hadis Adab out', () => {
+    expect(Object.keys(DEFAULT_SUBJECT_MAPPING)).toHaveLength(15)
+    expect(DEFAULT_SUBJECT_MAPPING.Akhlak).toBe('Akidah Akhlak')
+    expect(DEFAULT_SUBJECT_MAPPING.Fikih).toBe('Fikih')
+    expect(DEFAULT_SUBJECT_MAPPING['Sejarah Peradaban Islam']).toBe(
+      'Sejarah Kebudayaan Islam',
+    )
+    expect(DEFAULT_SUBJECT_MAPPING['Lughah Arabiyah']).toBe('Bahasa Arab')
+    expect(DEFAULT_SUBJECT_MAPPING['Hadis Adab']).toBeUndefined()
     expect(DEFAULT_SUBJECT_MAPPING.Kepersisan).toBe("Kejam'iyyahan")
     expect(DEFAULT_SUBJECT_MAPPING[TAHFIZ_SUBJECT_NAME]).toBe('Tahfidz')
   })
 
   it('names the program filled from the tahfiz score', () => {
     expect(DAURAH_PROGRAM_NAME).toBe('Daurah Santri')
+  })
+})
+
+describe('cocurricularCategory', () => {
+  it('turns the cocurricular predicate into a program category', () => {
+    expect(CLEANLINESS_PROGRAM_NAME).toBe(
+      'Pembiasaan Membersihkan Lingkungan Satuan Pendidikan',
+    )
+    expect(cocurricularCategory('SB')).toBe('MT')
+    expect(cocurricularCategory('B')).toBe('ST')
+    expect(cocurricularCategory('C')).toBe('BS')
+    expect(cocurricularCategory('K')).toBe('BS')
+    expect(cocurricularCategory(null)).toBe('BD')
   })
 })
 

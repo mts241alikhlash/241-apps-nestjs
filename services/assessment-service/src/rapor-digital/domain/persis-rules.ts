@@ -1,8 +1,19 @@
+import type { CocurricularLevel } from '../../cocurricular/cocurricular.constants.js'
+
 export const PERSIS_BAND_COUNT = 5
 
 export const TAHFIZ_SUBJECT_NAME = 'Tahsin dan Tahfiz'
 
 export const DAURAH_PROGRAM_NAME = 'Daurah Santri'
+
+export const CLEANLINESS_PROGRAM_NAME =
+  'Pembiasaan Membersihkan Lingkungan Satuan Pendidikan'
+
+export type CocurricularProgramCategory = 'MT' | 'ST' | 'BS' | 'BD'
+
+const COCURRICULAR_PROGRAM_CATEGORIES: Readonly<
+  Record<CocurricularLevel, CocurricularProgramCategory>
+> = Object.freeze({ SB: 'MT', B: 'ST', C: 'BS', K: 'BS' })
 
 export type DaurahCategory = 'MT' | 'ST' | 'BS'
 
@@ -24,6 +35,10 @@ export const DEFAULT_SUBJECT_MAPPING: Readonly<Record<string, string>> =
     'Ilmu Sharaf': 'Shorof',
     'Ilmu Balaghah': 'Balaghoh',
     Kepersisan: "Kejam'iyyahan",
+    Akhlak: 'Akidah Akhlak',
+    Fikih: 'Fikih',
+    'Sejarah Peradaban Islam': 'Sejarah Kebudayaan Islam',
+    'Lughah Arabiyah': 'Bahasa Arab',
   })
 
 export const PERSIS_MTS_SUBJECT_NAMES: readonly string[] = [
@@ -62,6 +77,12 @@ export function daurahCategory(
   if (score >= thresholds.mt) return 'MT'
   if (score >= thresholds.st) return 'ST'
   return 'BS'
+}
+
+export function cocurricularCategory(
+  level: CocurricularLevel | null,
+): CocurricularProgramCategory {
+  return level ? COCURRICULAR_PROGRAM_CATEGORIES[level] : 'BD'
 }
 
 export function sameName(a: string, b: string): boolean {

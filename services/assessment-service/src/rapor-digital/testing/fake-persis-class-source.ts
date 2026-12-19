@@ -1,3 +1,4 @@
+import type { CocurricularLevel } from '../../cocurricular/cocurricular.constants.js'
 import {
   IPersisClassSource,
   type PersisClassData,
@@ -7,6 +8,7 @@ export interface FakeStudent {
   nis: string
   name: string
   scores: Record<string, number>
+  cocurricularLevel?: CocurricularLevel
 }
 
 export function persisClassData(
@@ -26,6 +28,7 @@ export function persisClassData(
     students: students.map((student) => ({
       nis: student.nis,
       name: student.name,
+      cocurricularLevel: student.cocurricularLevel ?? null,
       scores: new Map(
         Object.entries(student.scores).map(([name, score]) => [
           name.toLowerCase(),

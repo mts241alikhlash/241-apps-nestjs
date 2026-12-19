@@ -2,6 +2,10 @@ import { Injectable } from '@nestjs/common'
 import { HOMEROOM_READ_ALL_PERMISSION } from '../../homeroom/constants/homeroom.constants.js'
 import { IAcademicLookupPort } from '../../platform/academic-lookup/academic-lookup.port.js'
 import { IProfileLookupPort } from '../../platform/profile-lookup/profile-lookup.port.js'
+import {
+  COCURRICULAR_LEVELS,
+  type CocurricularLevel,
+} from '../../cocurricular/cocurricular.constants.js'
 import { BuildRaporDataUseCase } from '../../rapor-format/application/use-cases/build-rapor-data.use-case.js'
 import { roundHalfUp } from '../../report-card/application/services/calculate-subject-grades.js'
 
@@ -9,6 +13,7 @@ export interface PersisClassStudent {
   nis: string
   name: string
   scores: Map<string, number>
+  cocurricularLevel: CocurricularLevel | null
 }
 
 export interface PersisClassData {
@@ -35,8 +40,13 @@ export interface PersisClassInput {
     studentNis: string
     studentName: string
     subjects: { subject: { name: string; score: number } }[]
+    cocurriculars?: { level: string }[]
   }[]
   assignments: { subjectName: string; teacherName: string }[]
+}
+
+function levelOf(value: string | undefined): CocurricularLevel | null {
+  return COCURRICULAR_LEVELS.find((level) => level === value) ?? null
 }
 
 export function toPersisClassData(input: PersisClassInput): PersisClassData {
@@ -48,6 +58,7 @@ export function toPersisClassData(input: PersisClassInput): PersisClassData {
     students: input.students.map((student) => ({
       nis: student.studentNis,
       name: student.studentName,
+      cocurricularLevel: levelOf(student.cocurriculars?.[0]?.level),
       scores: new Map(
         student.subjects.map(({ subject }) => [
           subjectKey(subject.name),

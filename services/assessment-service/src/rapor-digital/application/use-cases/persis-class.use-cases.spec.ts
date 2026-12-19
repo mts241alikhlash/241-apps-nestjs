@@ -20,11 +20,13 @@ const students: FakeStudent[] = [
     nis: '0012',
     name: 'Santri Satu',
     scores: { "Tafsir Al-Qur'an": 72, Tahfidz: 90 },
+    cocurricularLevel: 'SB',
   },
   {
     nis: '0045',
     name: 'Santri Dua',
     scores: { "Tafsir Al-Qur'an": 0, Tahfidz: 75 },
+    cocurricularLevel: 'C',
   },
   { nis: '0078', name: 'Santri Tiga', scores: { Tahfidz: 60 } },
 ]
@@ -43,7 +45,7 @@ const packageFor = (
     subjects: [
       { code: 'MTS-TAFSIR', name: 'Tafsir' },
       { code: 'MTS-TAHSIN', name: 'Tahsin dan Tahfiz' },
-      { code: 'MTS-AKHLAK', name: 'Akhlak' },
+      { code: 'MTS-HADISADAB', name: 'Hadis Adab' },
     ],
   })
 
@@ -99,7 +101,7 @@ describe('UploadPersisPackageUseCase', () => {
         state: 'ready',
       },
       {
-        persisName: 'Akhlak',
+        persisName: 'Hadis Adab',
         sourceSubject: null,
         teacher: null,
         scored: 0,
@@ -110,6 +112,10 @@ describe('UploadPersisPackageUseCase', () => {
     expect(status.programs).toEqual([
       { name: 'Daurah Santri', counts: { MT: 1, ST: 1, BS: 1 } },
       { name: 'Daurah Ramadhan', counts: { TB: 3 } },
+      {
+        name: 'Pembiasaan Membersihkan Lingkungan Satuan Pendidikan',
+        counts: { MT: 1, BS: 1, BD: 1 },
+      },
     ])
   })
 
@@ -202,8 +208,13 @@ describe('DownloadFilledPersisPackageUseCase', () => {
       'BS',
     ])
     expect(await sheetValues(program, 'PU02', ['G2'])).toEqual(['TB'])
+    expect(await sheetValues(program, 'PU03', ['G2', 'G3', 'G4'])).toEqual([
+      'MT',
+      'BS',
+      'BD',
+    ])
     const summary = await zip.file('RINGKASAN.txt')?.async('string')
-    expect(summary).toContain('Akhlak')
+    expect(summary).toContain('Hadis Adab')
   })
 
   it('needs an uploaded package', async () => {

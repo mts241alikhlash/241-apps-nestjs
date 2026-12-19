@@ -1,7 +1,9 @@
 import { BadRequestException } from '@nestjs/common'
 import {
+  CLEANLINESS_PROGRAM_NAME,
   DAURAH_PROGRAM_NAME,
   TAHFIZ_SUBJECT_NAME,
+  cocurricularCategory,
   daurahCategory,
   sameName,
 } from '../domain/persis-rules.js'
@@ -114,6 +116,10 @@ export function programCategories(
     if (!program.applicable) continue
     const byNis = new Map<string, string>()
     for (const student of data.students) {
+      if (sameName(program.name, CLEANLINESS_PROGRAM_NAME)) {
+        byNis.set(student.nis, cocurricularCategory(student.cocurricularLevel))
+        continue
+      }
       if (!sameName(program.name, DAURAH_PROGRAM_NAME)) {
         byNis.set(student.nis, 'TB')
         continue

@@ -28,6 +28,11 @@ const DEFAULT_SUBJECTS: PersisFixtureSubject[] = [
 const PROGRAMS = [
   { code: 'PU01', name: 'Daurah Santri', applicable: true },
   { code: 'PU02', name: 'Daurah Ramadhan', applicable: true },
+  {
+    code: 'PU03',
+    name: 'Pembiasaan Membersihkan Lingkungan Satuan Pendidikan',
+    applicable: true,
+  },
   { code: 'PU06', name: 'Program Latihan Khidmat Jamiyyah', applicable: false },
 ]
 
