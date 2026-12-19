@@ -24,6 +24,7 @@ export const SERVICE_PREFIXES = {
     '/extracurricular-scores',
     '/final-scores',
     '/homeroom',
+    '/rapor-digital',
     '/report-card-formats',
     '/student-report-cards',
     '/student-scores',

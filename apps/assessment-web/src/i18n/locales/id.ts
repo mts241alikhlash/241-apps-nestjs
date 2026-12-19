@@ -30,6 +30,8 @@ export default {
     homeroomRapor: 'Data Rapor',
     rdmSettings: 'Konfigurasi RDM',
     rdmPushAll: 'Kirim ke RDM',
+    raporDigital: 'Rapor Digital PERSIS',
+    raporDigitalSetting: 'Pengaturan Rapor Digital',
     raporFormatSettings: 'Pengaturan Rapor',
     attendance: 'Presensi',
     attendanceInput: 'Input Presensi',

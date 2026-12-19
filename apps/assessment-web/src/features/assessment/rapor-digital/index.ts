@@ -1,0 +1,1 @@
+export { raporDigitalRoutes } from './routes'

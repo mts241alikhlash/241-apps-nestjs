@@ -30,6 +30,8 @@ export default {
     homeroomRapor: 'Homeroom Rapor Data',
     rdmSettings: 'Score Export',
     rdmPushAll: 'Send to RDM',
+    raporDigital: 'PERSIS Digital Report',
+    raporDigitalSetting: 'Digital Report Settings',
     raporFormatSettings: 'Rapor Settings',
     attendance: 'Attendance',
     attendanceInput: 'Record Attendance',

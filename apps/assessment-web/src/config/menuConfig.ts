@@ -132,6 +132,11 @@ export const menuSections: MenuSection[] = [
             url: '/report-card/print',
             requiredPermission: 'homeroom-records.read-all',
           },
+          {
+            title: 'menu.raporDigital',
+            url: '/assessment/rapor-digital',
+            requiredPermission: 'rapor-digital.manage',
+          },
         ],
       },
       {
@@ -149,6 +154,11 @@ export const menuSections: MenuSection[] = [
             title: 'menu.rdmSettings',
             url: '/settings/rdm',
             requiredPermission: 'assessment-settings.read',
+          },
+          {
+            title: 'menu.raporDigitalSetting',
+            url: '/settings/rapor-digital',
+            requiredPermission: 'rapor-digital.manage',
           },
         ],
       },
