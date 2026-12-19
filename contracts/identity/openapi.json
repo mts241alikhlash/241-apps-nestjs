@@ -5367,7 +5367,7 @@
   "info": {
     "title": "Identity Service API",
     "description": "Identity Service",
-    "version": "0.6.3",
+    "version": "0.6.4",
     "contact": {}
   },
   "tags": [],

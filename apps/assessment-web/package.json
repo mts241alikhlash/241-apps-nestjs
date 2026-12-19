@@ -6,7 +6,7 @@
     "node": ">=24.22.1 <25",
     "pnpm": ">=12.16.1 <13"
   },
-  "version": "0.9.4",
+  "version": "0.10.0",
   "description": "241 Assessment: assessment items, scores, report cards, class attendance, and the teacher dashboard",
   "type": "module",
   "scripts": {
