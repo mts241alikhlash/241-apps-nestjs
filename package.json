@@ -33,13 +33,13 @@
     "@vue/test-utils": "catalog:",
     "happy-dom": "catalog:",
     "husky": "^9.1.7",
-    "knip": "^6.44.1",
-    "lint-staged": "^17.6.0",
+    "knip": "^6.56.2",
+    "lint-staged": "^17.7.0",
     "openapi-typescript": "^7.13.0",
     "prettier": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
-    "vue": "^3.5.43",
+    "vue": "^3.5.48",
     "vue-tsc": "catalog:"
   },
   "version": "0.1.0"
