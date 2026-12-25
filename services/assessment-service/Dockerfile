@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:24.22.1-alpine AS build
+FROM node:26.15.1-alpine AS build
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PNPM_HOME=/pnpm
 ENV npm_config_store_dir=/pnpm/store
@@ -13,7 +13,7 @@ RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" pnpm --filter a
     && pnpm --filter assessment-service... run build
 RUN pnpm --filter assessment-service deploy --prod --legacy /out
 
-FROM node:24.22.1-alpine AS runner
+FROM node:26.15.1-alpine AS runner
 ENV NODE_ENV=production
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
