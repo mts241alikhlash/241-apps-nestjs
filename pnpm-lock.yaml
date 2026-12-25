@@ -321,8 +321,8 @@ catalogs:
       specifier: ^14.4.0
       version: 14.4.0
     axios:
-      specifier: ^1.19.0
-      version: 1.21.0
+      specifier: ^1.22.0
+      version: 1.23.0
     bcrypt:
       specifier: ^6.0.0
       version: 6.0.0
@@ -597,7 +597,7 @@ importers:
         version: 14.4.0(vue@3.5.44(typescript@5.9.3))
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       date-fns:
         specifier: 'catalog:'
         version: 4.4.0
@@ -697,7 +697,7 @@ importers:
         version: 1.7.1(supports-color@10.2.2)
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       pinia:
         specifier: 'catalog:'
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
@@ -797,7 +797,7 @@ importers:
         version: 14.4.0(vue@3.5.44(typescript@5.9.3))
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       leaflet:
         specifier: 'catalog:'
         version: 1.9.4
@@ -900,7 +900,7 @@ importers:
         version: 14.4.0(vue@3.5.44(typescript@5.9.3))
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       pinia:
         specifier: 'catalog:'
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
@@ -1009,7 +1009,7 @@ importers:
         version: 1.7.1(@unovis/ts@1.7.1(supports-color@10.2.2))(vue@3.5.44(typescript@5.9.3))
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       pinia:
         specifier: 'catalog:'
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
@@ -1118,7 +1118,7 @@ importers:
         version: 3.32.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(@tiptap/pm@3.32.2)(vue@3.5.44(typescript@5.9.3))
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       dompurify:
         specifier: 'catalog:'
         version: 3.4.17
@@ -1248,7 +1248,7 @@ importers:
         version: 14.4.0(vue@3.5.44(typescript@5.9.3))
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       dompurify:
         specifier: 'catalog:'
         version: 3.4.17
@@ -1360,7 +1360,7 @@ importers:
         version: 5.105.3(vue@3.5.44(typescript@5.9.3))
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       pinia:
         specifier: 'catalog:'
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
@@ -1469,7 +1469,7 @@ importers:
         version: 14.4.0(vue@3.5.44(typescript@5.9.3))
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       pinia:
         specifier: 'catalog:'
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
@@ -1581,7 +1581,7 @@ importers:
         version: 14.4.0(vue@3.5.44(typescript@5.9.3))
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       pinia:
         specifier: 'catalog:'
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
@@ -1696,7 +1696,7 @@ importers:
         version: 1.7.1(supports-color@10.2.2)
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       pinia:
         specifier: 'catalog:'
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
@@ -2044,7 +2044,7 @@ importers:
         version: 2.5.1(@vue/compiler-dom@3.5.44)(@vue/server-renderer@3.5.44)(vue@3.5.44(typescript@5.9.3))
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       eslint:
         specifier: 'catalog:'
         version: 10.14.0(jiti@2.7.0)(supports-color@10.2.2)
@@ -2257,7 +2257,7 @@ importers:
         version: 1.66.0(vue@3.5.44(typescript@5.9.3))
       axios:
         specifier: 'catalog:'
-        version: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
@@ -7222,8 +7222,8 @@ packages:
     resolution: {integrity: sha512-NZKeq9AfyQvEeNlN0zSYAaWrmBffJh3IELMZfRpJVWgrpEbtEpnjvzqBPf+mxoI287JohRDoa+/nsfqqiZmF6g==}
     engines: {node: '>= 6.0.0'}
 
-  axios@1.21.0:
-    resolution: {integrity: sha512-YCzXMB53Q9PZBsh7yN7wtapit4WepwcHS2fP8QhGsBxSz5YtgYobV7GGlWlAJi+RxfU77GQTQi2DSLUma42EYA==}
+  axios@1.23.0:
+    resolution: {integrity: sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==}
 
   babel-plugin-macros@3.1.0:
     resolution: {integrity: sha512-Cg7TFGpIr01vOQNODXOOaGz2NpCU5gl8x1qJFbb6hbZxR7XrcE2vtbAsTAbJ7/xwJtUuJEw8K8Zr/AE0LHlesg==}
@@ -9627,10 +9627,6 @@ packages:
   proxy-addr@2.0.8:
     resolution: {integrity: sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==}
     engines: {node: '>= 0.10'}
-
-  proxy-from-env@2.1.0:
-    resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
-    engines: {node: '>=10'}
 
   pump@3.0.4:
     resolution: {integrity: sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==}
@@ -13998,12 +13994,11 @@ snapshots:
 
   aws-ssl-profiles@1.1.2: {}
 
-  axios@1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
+  axios@1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       follow-redirects: 1.16.2(debug@4.4.3(supports-color@10.2.2))
       form-data: 4.0.6
       https-proxy-agent: 5.0.1(supports-color@10.2.2)
-      proxy-from-env: 2.1.0
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -16575,8 +16570,6 @@ snapshots:
     dependencies:
       forwarded: 0.2.0
       ipaddr.js: 1.9.1
-
-  proxy-from-env@2.1.0: {}
 
   pump@3.0.4:
     dependencies:
