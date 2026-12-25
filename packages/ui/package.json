@@ -31,7 +31,7 @@
     "@vueuse/core": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
-    "dompurify": "^3.4.16",
+    "dompurify": "^3.5.0",
     "embla-carousel-vue": "8.6.0",
     "reka-ui": "^2.10.5",
     "shiki": "^4.6.0",
