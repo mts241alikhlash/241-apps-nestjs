@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:24.22.1-alpine AS build
+FROM node:26.15.1-alpine AS build
 ENV PNPM_HOME=/pnpm
 ENV npm_config_store_dir=/pnpm/store
 ENV PATH=$PNPM_HOME:$PATH
