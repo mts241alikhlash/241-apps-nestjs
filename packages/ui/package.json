@@ -27,14 +27,14 @@
     "@lucide/vue": "catalog:",
     "@mts241alikhlash/web-shared": "workspace:*",
     "@tanstack/vue-table": "catalog:",
-    "@unovis/vue": "^1.7.1",
+    "@unovis/vue": "^1.9.0",
     "@vueuse/core": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
-    "dompurify": "^3.4.16",
+    "dompurify": "^3.5.2",
     "embla-carousel-vue": "8.6.0",
-    "reka-ui": "^2.10.5",
-    "shiki": "^4.6.0",
+    "reka-ui": "^2.12.0",
+    "shiki": "^4.8.2",
     "tailwind-merge": "catalog:",
     "vee-validate": "catalog:",
     "vue-input-otp": "0.4.0",
@@ -46,7 +46,7 @@
   "devDependencies": {
     "@mts241alikhlash/typescript-config": "workspace:*",
     "@mts241alikhlash/vitest-config": "workspace:*",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.5",
     "zod": "catalog:"
   }
 }
