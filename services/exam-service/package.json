@@ -61,7 +61,7 @@
     "exceljs": "catalog:",
     "helmet": "catalog:",
     "jszip": "^3.10.2",
-    "mammoth": "^1.13.0",
+    "mammoth": "^1.13.1",
     "nestjs-pino": "catalog:",
     "passport": "catalog:",
     "passport-jwt": "catalog:",
