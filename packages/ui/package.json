@@ -33,7 +33,7 @@
     "clsx": "catalog:",
     "dompurify": "^3.4.16",
     "embla-carousel-vue": "8.6.0",
-    "reka-ui": "^2.10.5",
+    "reka-ui": "^2.13.1",
     "shiki": "^4.6.0",
     "tailwind-merge": "catalog:",
     "vee-validate": "catalog:",
